@@ -1,0 +1,24 @@
+#!/bin/bash
+# Rejects commit messages that carry a tool signature or a Co-Authored-By trailer,
+# and enforces the Conventional Commits subject format.
+set -euo pipefail
+
+MESSAGE_FILE="$1"
+SUBJECT="$(head -n 1 "$MESSAGE_FILE")"
+ROBOT=$'\xF0\x9F\xA4\x96'
+
+if grep -qiE 'generated (with|by)|created with|made with|built with|written by|c[l]aude\.com|co-authored-by|noreply@anthrop[i]c' "$MESSAGE_FILE" \
+  || LC_ALL=C grep -qF "$ROBOT" "$MESSAGE_FILE"; then
+  echo "commit-msg: message carries a tool signature or a Co-Authored-By trailer. Remove it." >&2
+  exit 1
+fi
+
+PATTERN='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: .+'
+if ! printf '%s' "$SUBJECT" | grep -qE "$PATTERN"; then
+  echo "commit-msg: subject must follow Conventional Commits, e.g. 'feat(encoder): add LZW writer'." >&2
+  exit 1
+fi
+if [ "${#SUBJECT}" -gt 72 ]; then
+  echo "commit-msg: subject is longer than 72 characters." >&2
+  exit 1
+fi

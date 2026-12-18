@@ -1,0 +1,6 @@
+#!/bin/bash
+# Runs the same checks as CI before each commit: format lint and the unit tests.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+make lint
+make test
