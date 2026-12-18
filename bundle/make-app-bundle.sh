@@ -17,6 +17,8 @@ mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources"
 cp "$INFO_PLIST" "$APP_DIR/Contents/Info.plist"
 cp "$EXECUTABLE" "$APP_DIR/Contents/MacOS/$BIN_NAME"
 chmod 755 "$APP_DIR/Contents/MacOS/$BIN_NAME"
+# Debug symbols carry the build machine's absolute paths; a shipped binary does not need them.
+strip -S -x "$APP_DIR/Contents/MacOS/$BIN_NAME"
 if [ -n "$ICON" ] && [ -f "$ICON" ]; then
   cp "$ICON" "$APP_DIR/Contents/Resources/AppIcon.icns"
 fi
