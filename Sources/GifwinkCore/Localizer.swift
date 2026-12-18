@@ -54,13 +54,20 @@ public enum LocaleCatalog {
         return decoded
     }
 
-    /// Packaged app: `Contents/Resources/Locales`. Development and tests: the SwiftPM resource bundle.
+    /// Packaged app: `Contents/Resources/Locales`. Development and tests: the SwiftPM resource bundle (debug), or the one next to a release executable.
     static func fileURL(for code: String) -> URL? {
         if let packaged = Bundle.main.resourceURL?.appendingPathComponent("Locales/\(code).json"),
             FileManager.default.fileExists(atPath: packaged.path)
         {
             return packaged
         }
-        return Bundle.module.url(forResource: code, withExtension: "json", subdirectory: "Locales")
+        #if DEBUG
+            // The SwiftPM accessor embeds the absolute build path, so release binaries avoid it.
+            return Bundle.module.url(forResource: code, withExtension: "json", subdirectory: "Locales")
+        #else
+            let beside = Bundle.main.bundleURL.appendingPathComponent(
+                "Gifwink_GifwinkCore.bundle/Locales/\(code).json")
+            return FileManager.default.fileExists(atPath: beside.path) ? beside : nil
+        #endif
     }
 }
