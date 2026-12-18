@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0]
+
+First release.
+
+### Added
+
+- Menu bar app that records a screen region to a GIF with ScreenCaptureKit.
+- Global shortcuts for start/stop and for pause/resume, configurable and validated.
+- Selection overlay with move, resize, keyboard nudging and a live size label.
+- Floating control bar with record, pause, resume and stop.
+- GIF encoder written for this project: median-cut palettes, optional dithering, frame deltas with transparency, LZW, infinite loop.
+- Quality presets (Small, Balanced, Best) and advanced controls.
+- Result popup, preview window, clipboard copy as GIF and file.
+- English and Brazilian Portuguese interface.
+- Welcome window for the Screen Recording permission.
