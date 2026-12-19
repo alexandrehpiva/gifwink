@@ -4,6 +4,12 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.1.1]
+
+### Fixed
+
+- Opening the app again while it is already running now opens Settings, so it stays reachable when macOS hides the menu bar icon because the bar is full.
+
 ## [0.1.0]
 
 First release.

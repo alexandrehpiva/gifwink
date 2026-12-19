@@ -117,6 +117,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func stopRecording() { flow.stop() }
     @objc private func togglePause() { flow.togglePause() }
     @objc private func openSettings() { settingsWindow.show() }
+
+    /// Opening the app again (Launchpad, Spotlight, Finder) while it runs opens Settings, so the
+    /// app stays reachable when macOS hides the menu bar icon because the bar is full.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        settingsWindow.show()
+        return true
+    }
     @objc private func openWelcome() { welcomeWindow.show() }
     @objc private func quit() { NSApp.terminate(nil) }
 
