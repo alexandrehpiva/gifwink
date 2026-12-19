@@ -41,7 +41,13 @@ final class SelectionController {
     }
 
     func hide() {
-        for window in windows { window.orderOut(nil) }
+        // Detach the views first: a hidden window can still deliver tracking-area events, and the
+        // views only hold an unowned reference to this controller.
+        for window in windows {
+            window.contentView = nil
+            window.orderOut(nil)
+            window.close()
+        }
         windows.removeAll()
     }
 

@@ -4,6 +4,12 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.1.2]
+
+### Fixed
+
+- The app no longer quits when you cancel the area selection and then move the mouse. The selection windows are now fully torn down on cancel.
+
 ## [0.1.1]
 
 ### Fixed
