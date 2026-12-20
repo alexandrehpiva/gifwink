@@ -19,6 +19,7 @@ final class HUDState: ObservableObject {
     var onPause: () -> Void = {}
     var onResume: () -> Void = {}
     var onStop: () -> Void = {}
+    var onDiscard: () -> Void = {}
 }
 
 /// The floating control bar: Record/Cancel before recording, Pause/Stop while recording.
@@ -173,6 +174,18 @@ struct HUDView: View {
             }
             .buttonStyle(RecordButtonStyle())
             .accessibilityLabel(model.text(.hudStop))
+
+            Button(action: state.onDiscard) {
+                Image(systemName: "trash")
+                    .font(.system(size: 13, weight: .regular))
+                    .foregroundStyle(Color.textSecondary)
+                    .frame(width: Theme.minimumTarget, height: Theme.minimumTarget)
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .opacity(0.75)
+            .accessibilityLabel(model.text(.hudDiscard))
+            .help(Text(verbatim: model.text(.hudDiscard)))
         }
     }
 

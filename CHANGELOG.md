@@ -4,6 +4,12 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.1.3]
+
+### Added
+
+- A discreet trash button on the recording bar discards the take in progress: nothing is encoded, saved or copied.
+
 ## [0.1.2]
 
 ### Fixed

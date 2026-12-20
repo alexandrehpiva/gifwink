@@ -40,6 +40,7 @@ final class RecordingFlowController {
         hud.state.onPause = { [weak self] in self?.togglePause() }
         hud.state.onResume = { [weak self] in self?.togglePause() }
         hud.state.onStop = { [weak self] in self?.stop() }
+        hud.state.onDiscard = { [weak self] in self?.discard() }
         hud.state.elapsed = { [weak self] in self?.timeline.elapsed(at: Self.clockNow()) ?? 0 }
     }
 
@@ -182,6 +183,14 @@ final class RecordingFlowController {
                 self.abort(with: (error as? RecordingFailure) ?? .captureFailed(error.localizedDescription))
             }
         }
+    }
+
+    /// Throws the take away: nothing is encoded, saved or copied.
+    func discard() {
+        guard phase == .recording || phase == .paused else { return }
+        let session = self.session
+        Task { await session?.cancel() }
+        finish()
     }
 
     // MARK: Helpers

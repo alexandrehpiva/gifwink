@@ -14,6 +14,7 @@ public enum L10nKey: String, CaseIterable, Sendable {
     case hudRecord
     case hudCancel
     case hudStop
+    case hudDiscard
     case hudPause
     case hudResume
     case hudRecording
